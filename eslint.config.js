@@ -3,7 +3,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["node_modules/**"],
+    ignores: ["node_modules/**", "coverage/**"],
   },
 
   js.configs.recommended,
@@ -16,6 +16,17 @@ export default [
       globals: {
         ...globals.node,
       },
+    },
+
+    rules: {
+      "no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+        },
+      ],
+      "no-prototype-builtins": "off",
     },
   },
 ];
