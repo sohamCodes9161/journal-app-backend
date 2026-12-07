@@ -68,7 +68,11 @@ describe("Journals API (/api/v1/journals)", () => {
           layoutWidth: "max-w-5xl",
         },
       });
-
+    if (createRes.status !== 201) {
+      throw new Error(
+        `POST /api/v1/journals failed with ${createRes.status}: ${JSON.stringify(createRes.body)}`
+      );
+    }
     expect(createRes.status).toBe(201);
 
     // Fetch raw MongoDB record to verify AES-256-CBC encryption at rest
