@@ -16,6 +16,7 @@ RESTful backend service powering the **Journal App** — a privacy-first persona
 ### 🏛️ Layered Modular Architecture
 
 Each domain module (`auth`, `journal`, `todo`, `analysis`, `media`) follows a strict separation of concerns:
+
 `Routes` → `Middleware (Auth / Zod Validation / Multer)` → `Controllers` → `Services` → `Repositories & Authorization Guards` → `Mongoose Models`
 
 ### 🔐 Authentication & Session Management (`src/modules/auth`)
@@ -89,7 +90,7 @@ backend/
 │   │   ├── auth/                   # Controller, repository, routes, service, utils & validator
 │   │   ├── journal/                # Authorization, controller, repository, routes, serializer, service & validation
 │   │   ├── media/                  # Cloudinary upload controller, model, repository, routes & service
-│   │   └── todo/                   # Authorization, controller, model, query builder, repository, routes & service
+│   │   └── todo/                   # Authorization, controller, model, query builder, repository & service
 │   ├── routes/
 │   │   └── v1/
 │   │       └── index.js            # Versioned API router (/api/v1)
@@ -114,8 +115,6 @@ backend/
 └── LICENSE
 ```
 
-````
-
 ---
 
 ## 🔗 API Reference (`/api/v1`)
@@ -123,13 +122,13 @@ backend/
 ### Health & API Index
 
 | Method | Endpoint  | Auth   | Description                                             |
-| ------ | --------- | ------ | ------------------------------------------------------- |
+| :----- | :-------- | :----- | :------------------------------------------------------ |
 | `GET`  | `/api/v1` | Public | Returns API version (`1.0.0`) and available route index |
 
 ### Authentication (`/api/v1/auth`)
 
 | Method  | Endpoint                     | Auth     | Description                                                     |
-| ------- | ---------------------------- | -------- | --------------------------------------------------------------- |
+| :------ | :--------------------------- | :------- | :-------------------------------------------------------------- |
 | `POST`  | `/api/v1/auth/register`      | Public   | Register a new user (`username`, `email`, `password`)           |
 | `POST`  | `/api/v1/auth/login`         | Public   | Authenticate user, set HTTP-only cookies & return `accessToken` |
 | `GET`   | `/api/v1/auth/me`            | Required | Retrieve currently authenticated user profile                   |
@@ -140,7 +139,7 @@ backend/
 ### Journals (`/api/v1/journals`)
 
 | Method   | Endpoint                      | Auth     | Description                                     |
-| -------- | ----------------------------- | -------- | ----------------------------------------------- |
+| :------- | :---------------------------- | :------- | :---------------------------------------------- |
 | `POST`   | `/api/v1/journals`            | Required | Create and AES-256 encrypt a new journal entry  |
 | `GET`    | `/api/v1/journals`            | Required | List authenticated user's journal entries       |
 | `GET`    | `/api/v1/journals/:journalId` | Required | Fetch and decrypt a single journal entry by ID  |
@@ -150,7 +149,7 @@ backend/
 ### Intentions / Todos (`/api/v1/todos`)
 
 | Method   | Endpoint                  | Auth     | Description                                                    |
-| -------- | ------------------------- | -------- | -------------------------------------------------------------- |
+| :------- | :------------------------ | :------- | :------------------------------------------------------------- |
 | `POST`   | `/api/v1/todos`           | Required | Create a new intention with horizon (`today`, `week`, `later`) |
 | `GET`    | `/api/v1/todos`           | Required | List all intentions for the authenticated user                 |
 | `GET`    | `/api/v1/todos/:todoId`   | Required | Get a single intention by ID                                   |
@@ -160,10 +159,10 @@ backend/
 
 ### Analytics & Media (`/api/v1/analytics`, `/api/v1/media`)
 
-| Method         | Endpoint                      | Auth     | Description                                   |
-| -------------- | ----------------------------- | -------- | --------------------------------------------- | --------------------------------------------------------------------------- |
-| `GET`          | `/api/v1/analytics?range=week | month`   | Required                                      | Compute execution velocity, North Star rate, spatial burden & mood timeline |
-| `POST` / `GET` | `/api/v1/media`               | Required | Upload and manage media assets via Cloudinary |
+| Method         | Endpoint                              | Auth     | Description                                                                 |
+| :------------- | :------------------------------------ | :------- | :-------------------------------------------------------------------------- |
+| `GET`          | `/api/v1/analytics?range=week\|month` | Required | Compute execution velocity, North Star rate, spatial burden & mood timeline |
+| `POST` / `GET` | `/api/v1/media`                       | Required | Upload and manage media assets via Cloudinary                               |
 
 ---
 
@@ -179,37 +178,35 @@ backend/
 
 1. **Clone the repository and install dependencies:**
 
-```bash
-git clone [https://github.com/sohamCodes9161/journal-app-backend.git](https://github.com/sohamCodes9161/journal-app-backend.git)
-cd journal-app-backend
-npm install
-
-```
+   ```bash
+   git clone https://github.com/sohamCodes9161/journal-app-backend.git
+   cd journal-app-backend
+   npm install
+   ```
 
 2. **Configure environment variables:**
+
    Copy `.env.example` to `.env` and populate all required values (`src/config/env.js` validates these on startup):
 
-```env
-PORT=5000
-NODE_ENV=development
-MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/journal_app
-JWT_ACCESS_SECRET=your_strong_jwt_access_secret
-JWT_REFRESH_SECRET=your_strong_jwt_refresh_secret
-AES_SECRET_KEY=exactly_32_character_secret_key!
-CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
-CLOUDINARY_API_KEY=your_cloudinary_api_key
-CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+   ```env
+   PORT=5000
+   NODE_ENV=development
+   MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/journal_app
+   JWT_ACCESS_SECRET=your_strong_jwt_access_secret
+   JWT_REFRESH_SECRET=your_strong_jwt_refresh_secret
+   AES_SECRET_KEY=exactly_32_character_secret_key!
+   CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+   CLOUDINARY_API_KEY=your_cloudinary_api_key
+   CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+   ```
 
-```
-
-> **Note:** `AES_SECRET_KEY` must be **32 bytes (32 ASCII characters)** for `aes-256-cbc`.
+   > **Note:** `AES_SECRET_KEY` must be **32 bytes (32 ASCII characters)** for `aes-256-cbc`.
 
 3. **Start the development server:**
 
-```bash
-npm run dev
-
-```
+   ```bash
+   npm run dev
+   ```
 
 ---
 
@@ -222,7 +219,7 @@ npm run dev
 ### Available Scripts
 
 | Command          | Description                                        |
-| ---------------- | -------------------------------------------------- |
+| :--------------- | :------------------------------------------------- |
 | `npm run dev`    | Starts the API server with `nodemon` hot-reloading |
 | `npm start`      | Starts the production Node.js server               |
 | `npm test`       | Runs all Vitest + Supertest integration tests      |
@@ -234,6 +231,3 @@ npm run dev
 ## 📄 License
 
 This project is licensed under the MIT License.
-
-```
-````
