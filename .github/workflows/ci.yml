@@ -42,3 +42,6 @@ jobs:
           JWT_ACCESS_SECRET: ci_access_secret_key_123456
           JWT_REFRESH_SECRET: ci_refresh_secret_key_123456
           AES_SECRET_KEY: 12345678901234567890123456789012
+          CLOUDINARY_CLOUD_NAME: ci_cloud_name
+          CLOUDINARY_API_KEY: "123456789012345"
+          CLOUDINARY_API_SECRET: ci_cloudinary_secret
