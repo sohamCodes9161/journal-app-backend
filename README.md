@@ -1,4 +1,3 @@
-````markdown
 # Journal App — Backend API
 
 [![Backend CI](https://github.com/sohamCodes9161/journal-app-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/sohamCodes9161/journal-app-backend/actions/workflows/ci.yml)
@@ -114,6 +113,7 @@ backend/
 ├── package.json
 └── LICENSE
 ```
+
 ````
 
 ---
@@ -236,6 +236,4 @@ npm run dev
 This project is licensed under the MIT License.
 
 ```
-
----
-```
+````
